@@ -1,0 +1,35 @@
+{
+  "bundle_id": "desi_mask_bundle_20261021_v1",
+  "created_date": "2026-10-21",
+  "status": "pilot_baseline_not_validated_for_this_search",
+  "input_wavelength_unit": "Angstrom",
+  "input_wavelength_frame": "observed_vacuum",
+  "interval_endpoints": "inclusive",
+  "default_search_range_A": [3700.0, 4800.0],
+  "groups": [
+    {
+      "id": "observed",
+      "path": "tables/01_observed_desi_p1d.txt",
+      "format": "name_lower_upper_frame",
+      "frame": "OBS",
+      "width_rule": "published_endpoints_A",
+      "reference": "https://raw.githubusercontent.com/corentinravoux/p1desi/main/etc/skylines/list_mask_p1d_DESI_EDR.txt"
+    },
+    {
+      "id": "foreground_emission",
+      "path": "tables/02_foreground_emission_karp2026.txt",
+      "format": "name_rest_wavelength_full_width_kms",
+      "frame": "FOREGROUND_REST",
+      "width_rule": "linear_fractional_velocity_full_width",
+      "reference": "https://arxiv.org/abs/2512.04275v2"
+    },
+    {
+      "id": "foreground_residual",
+      "path": "tables/03_foreground_residual_lesser.txt",
+      "format": "name_rest_wavelength_half_width_kms",
+      "frame": "FOREGROUND_REST",
+      "width_rule": "log_velocity_half_width",
+      "reference": "https://github.com/caoxiaoyue/search_lensed_laes/blob/master/paper_material/line_info.txt"
+    }
+  ]
+}

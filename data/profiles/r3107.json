@@ -1,0 +1,44 @@
+{
+  "model": "skew",
+  "scalars": {
+    "wave0": 3738.4000000000315,
+    "step": 0.8000000000001819,
+    "optimizer_scale": 0.7206453824255502,
+    "baseline_limit": 14.412907648511004,
+    "half_window_A": 40.0,
+    "legacy_sigma_floor_A": 0.6321396143759086
+  },
+  "parameters": [
+    5.719949962094502,
+    -1.8954327803888515,
+    3.2687953402001377,
+    25.0,
+    0.42038226930381,
+    -0.15335504523545618
+  ],
+  "parameter_names": [
+    "area",
+    "xi_offset_A",
+    "omega_A",
+    "alpha",
+    "baseline",
+    "slope_per_25A"
+  ],
+  "coverage_floor": 0.5,
+  "adopted_parameters": [
+    5.764662926875797,
+    -1.9036852820124852,
+    3.237362814210836,
+    24.999999999999996,
+    0.40348114444366173,
+    0.0
+  ],
+  "chi2": 95.06175330372272,
+  "data_signature": "c6bbeeee72e664fd84c1546167501a5efadbcd1dd15becaf4e2404b09fb643be",
+  "excluded_bounds_A": [],
+  "display_grid_A": [
+    3698.4000000000224,
+    3778.4000000000406,
+    2001
+  ]
+}

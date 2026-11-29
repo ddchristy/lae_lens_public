@@ -1,0 +1,28 @@
+{
+  "files": [
+    {
+      "path": "code/search/noise_config.json",
+      "sha256": "2e7169c4476161c1d025b0befc79bb02b9734ee9cf9d447fb1fe32a37c6bd644"
+    },
+    {
+      "path": "data/masks/config.json",
+      "sha256": "49a436087c5db94a7cda4ffd19dee5cc3e027794a4e343d936d11001cf23663e"
+    },
+    {
+      "path": "data/masks/tables/01_observed_desi_p1d.txt",
+      "sha256": "a6dbcc57265475b3909b8761c8b312021edca6b53bc3af9f1187e22d50363ce1"
+    },
+    {
+      "path": "data/masks/tables/02_foreground_emission_karp2026.txt",
+      "sha256": "6a329af714ebc5bdfa848aaf8a4376837178216b16e5ae662b40557f532da9f8"
+    },
+    {
+      "path": "data/masks/tables/03_foreground_residual_lesser.txt",
+      "sha256": "54f7cb93127ddd371250d9749d8ea52a1538e4b02048c64a8691d4f5abae6bf2"
+    },
+    {
+      "path": "data/selection/rrtemplate-GALAXY-None-v2.6.fits",
+      "sha256": "4b723c70d0c4a09cfe213701a85d625778bf7860781aabd5d9c796ce7ce2ee48"
+    }
+  ]
+}

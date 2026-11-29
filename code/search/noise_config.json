@@ -1,0 +1,8 @@
+{
+  "specscale": {
+    "min_pixels": 100,
+    "quantile_low": 0.025,
+    "quantile_high": 0.975,
+    "gaussian_quantile_width": 4.0
+  }
+}

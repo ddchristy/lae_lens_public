@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "Please cite the companion manuscript and identify the repository version used in your analysis."
+title: "Lenses in the Lines: Spectroscopic catalogues and analysis code"
+type: software
+authors:
+  - name: "LAE lens search contributors"
+preferred-citation:
+  type: unpublished
+  title: "Lenses in the Lines: Eight Strongly Lensed Lyα Emitter Candidates from Spectroscopic Searches and Euclid Imaging"
+  year: 2026
+  authors:
+    - family-names: Huang
+      given-names: Dingfeng
+    - family-names: Li
+      given-names: Ran
+    - family-names: Cao
+      given-names: Xiaoyue
+    - family-names: Yin
+      given-names: Yunlong
+    - family-names: Li
+      given-names: Rui
+    - family-names: Gao
+      given-names: Liang
+    - family-names: Ma
+      given-names: Xianghao
+    - family-names: Fang
+      given-names: Zheng
+    - family-names: Wang
+      given-names: Kaihao
+keywords:
+  - gravitational lensing
+  - Lyman-alpha emitters
+  - spectroscopy
+  - DESI
+  - Euclid

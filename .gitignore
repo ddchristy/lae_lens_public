@@ -1,0 +1,12 @@
+/outputs/
+/external/
+/.venv/
+/.mplconfig/
+__pycache__/
+*.py[cod]
+*.partial
+*.log
+.ipynb_checkpoints/
+.DS_Store
+.env
+.env.*

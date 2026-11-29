@@ -1,0 +1,9 @@
+source_label,catalogue_group,DR1_match,DR1_catalogue_id,DR1_nearest_id,DR1_nearest_separation_arcsec,Q1_match,Q1_SLDE_A_id,Q1_SLDE_A_separation_arcsec,Q1_SLDE_B_name,Q1_SLDE_B_separation_arcsec,match_radius_arcsec,SLDE_imaging_epoch
+r0902,new_in_checked_Euclid_catalogues,False,,EUCL-DR1-L011968,564.0205777686086,False,,,,,10.0,
+r3045,new_in_checked_Euclid_catalogues,False,,EUCL-DR1-L006710,215521.68574826967,False,,,,,10.0,
+r3046,new_in_checked_Euclid_catalogues,False,,EUCL-DR1-L006710,213819.92216048873,False,,,,,10.0,
+r3107,new_in_checked_Euclid_catalogues,False,,EUCL-DR1-L015837,709.6475025686339,False,,,,,10.0,
+r3581,new_in_checked_Euclid_catalogues,False,,EUCL-DR1-L011110,327.9735437609635,False,,,,,10.0,
+r1098,DR1,True,EUCL-DR1-L017789,EUCL-DR1-L017789,0.1096520160313424,False,,,,,10.0,
+r3174,Q1,False,,EUCL-DR1-L006259,10544.230632882092,True,102159192_2695197869661844158,0.04762971642896679,EUCL J175804.74+661103.9,0.000843070593689551,10.0,Q1
+r3408,Q1,False,,EUCL-DR1-L006710,213897.5468382332,True,,,EUCL J100130.52+021903.1,0.001799999999960961,10.0,pre-Q1 COSMOS
