@@ -6,7 +6,4 @@ Code and data for *Lenses in the Lines: Eight Strongly Lensed Lyα Emitter Candi
 - [Figure 2: images and line profiles (PDF)](figures/selected8_vis_and_line_profiles.pdf) shows the revised single-component fit for r3174 in panel (g).
 - [DESI peak catalogue](data/catalogues/desi_peaks_3710.csv) contains 3,710 detections across [3,262 distinct targets](data/catalogues/desi_targets_3262.csv). The [data dictionary](DATA_DICTIONARY.md) describes the columns, units and sample selection.
 
-
-```
-
 [Citation](CITATION.cff) · [Data sources and credits](docs/SOURCES.md)

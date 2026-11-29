@@ -121,7 +121,7 @@ def run_root(mode=None, root=None):
         raise ValueError('RUN_MODE must be validation or full')
     root = Path(root) if root is not None else s.OUTPUT_ROOT / s.RUN_NAME / mode
     # Do not let an accidental path edit write into downloaded inputs or baselines.
-    forbidden = [s.DR1_ROOT, s.ROOT / 'data', s.ROOT / 'code']
+    forbidden = [s.DR1_ROOT, s.ROOT / 'data', s.ROOT / 'script']
     for path in forbidden:
         if root.resolve() == path.resolve() or path.resolve() in root.resolve().parents:
             raise ValueError(f'Output root overlaps read-only data: {path}')

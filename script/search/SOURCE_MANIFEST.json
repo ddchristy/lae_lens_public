@@ -1,7 +1,7 @@
 {
   "files": [
     {
-      "path": "code/search/noise_config.json",
+      "path": "script/search/noise_config.json",
       "sha256": "2e7169c4476161c1d025b0befc79bb02b9734ee9cf9d447fb1fe32a37c6bd644"
     },
     {

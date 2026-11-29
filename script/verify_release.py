@@ -12,7 +12,7 @@ from astropy.io import fits
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
-sys.path.insert(0, str(ROOT/'code/profiles'))
+sys.path.insert(0, str(ROOT/'script/profiles'))
 from fit import fit_one
 
 def read(path):
