@@ -109,14 +109,16 @@ def run(mode=None,root=None):
         futures={pool.submit(process,e,root,bw,basis):e for e in entries}
         for f in as_completed(futures):
             result=f.result();results.append(result)
-            print(f'第01步 {len(results)}/{len(entries)} {result["coadd_key"]} {result["status"]}；保存 {sum(r["n_spectra"] for r in results)} 条全谱；{time.monotonic()-started:.1f}s',flush=True)
+            print(f'Step 01 {len(results)}/{len(entries)} {result["coadd_key"]} {result["status"]}, '
+                  f'{sum(r["n_spectra"] for r in results)} full spectra saved, {time.monotonic()-started:.1f}s elapsed',flush=True)
             w.write_json(out/'progress.json',dict(**w.status_totals(results),completed=results))
     summary=dict(status='PASS' if all(r['status']=='PASS' for r in results) else 'REVIEW_REQUIRED',
                  **w.status_totals(results),elapsed_seconds=time.monotonic()-started)
     w.write_json(out/'summary.json',summary)
 
     if summary['failed']:
-        raise RuntimeError('第01步有失败；记录已保留，修复后同命令续跑，不能当作零命中')
+        raise RuntimeError('Some Step 01 tasks failed. Review the saved errors, fix the cause and rerun the same '
+                           'command to resume. Failed tasks must not be counted as zero hits.')
     return summary
 
 

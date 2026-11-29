@@ -77,7 +77,7 @@ def run(mode=None, root=None):
         c.write_csv(out/(name+'.csv'), rr) if rr else w.write_csv(out/(name+'.csv'), [], default)
     diagnostics = {p['PEAK_KEY']:p for p in peaks}
     annotated = []
-    # 同一coadd只读一次FIBERMAP；完整精度保留TARGETID和坐标。
+    # Read FIBERMAP once per coadd and retain full precision for TARGETID and coordinates.
     for coadd in sorted({r['COADD_KEY'] for r in rows}):
         part = [r for r in rows if r['COADD_KEY']==coadd]
         with fits.open(part[0]['COADD_PATH_NEW'], memmap=True) as h:

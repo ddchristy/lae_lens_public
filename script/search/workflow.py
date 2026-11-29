@@ -134,10 +134,10 @@ def begin(directory, signature):
     path = directory/'run_signature.json'
     if path.exists():
         previous = read_json(path)
-        # 源码哈希保留作来源记录；普通debug不再仅因代码变动阻止续跑。
+        # Source hashes document provenance. Check inputs and settings before resuming.
         for key in ('input_sha256', 'config'):
             if previous.get(key) != clean(signature.get(key)):
-                raise RuntimeError(f'输入或科学参数已变化，请设置新 RUN_NAME：{directory}')
+                raise RuntimeError(f'Inputs or analysis settings have changed for {directory}. Set a new RUN_NAME.')
     else:
         write_json(path, signature)
 
@@ -150,7 +150,7 @@ def completed(directory, signature):
         return None
     old = read_json(path)
     if old['status'] != 'PASS':
-        # 失败任务确实重新计算，记录本次源码；成功任务保留原始来源。
+        # Record the current source hashes when retrying a failed job.
         write_json(directory/'run_signature.json', signature)
         return None
     for name, digest in old['output_sha256'].items():
@@ -211,6 +211,6 @@ def require_complete_jobs(root, stage, entries):
     for e in entries:
         path = root/stage/e['coadd_key']/'completion.json'
         if not path.is_file() or read_json(path)['status'] != 'PASS':
-            raise RuntimeError(f'{stage} 尚未完整通过：{e["coadd_key"]}；先查看该步 errors/progress')
+            raise RuntimeError(f'{stage} is incomplete for {e["coadd_key"]}. Check the errors and progress logs for this stage.')
         jobs.append((e, read_json(path)))
     return jobs

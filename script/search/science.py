@@ -162,7 +162,7 @@ def bundle_masks(wave, source, z, cfg):
     """Shift only the foreground masks to the target redshift."""
     if source not in ('TARGET', 'SKY'):
         raise ValueError('source must be TARGET or SKY')
-    # 原母样本允许负红移；按实际1+z移动线表，不额外添加z>=0筛选。
+    # The parent sample allows negative redshifts, so shift the line list by the measured 1 + z.
     if source == 'TARGET' and (not np.isfinite(z) or z <= -1):
         raise ValueError('Mask requires a finite foreground redshift > -1')
     groups = cfg['line_mask']['groups']
@@ -337,7 +337,7 @@ def histogram_cut(target_wave, target_z, sky_wave, sky_z, frame, cfg):
 
 
 def companion_config(cfg):
-    """04单独记录方法身份，不改变02已冻结的搜索配置及支持数组哈希。"""
+    """Record the step 04 method separately to preserve the step 02 search settings and array hashes."""
     return dict(method=OII_METHOD, artificial_line_masks=False,
         weights='native IVAR / frozen SPECSCALE**2',
         native_edge_pixels=cfg['native_edge_pixels'],
@@ -349,7 +349,7 @@ def companion_config(cfg):
 
 
 def companion_arrays(a, cfg):
-    """仅为伴随线恢复原生权重；不改写搜索mask、主峰或SPECSCALE。"""
+    """Restore native weights for companion lines while preserving the search mask, main peak and SPECSCALE."""
     scale = float(a['SPECSCALE'])
     if not np.isfinite(scale) or scale <= 0:
         raise ValueError('Invalid frozen SPECSCALE')

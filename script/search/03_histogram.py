@@ -84,7 +84,7 @@ def run(mode=None,root=None):
             note='Same frozen parameters; masks learned separately in each experimental catalog; not the full archived sample')
         w.write_json(out/'summary.json',result)
         results[variant]=w.seal(out,result)
-        print(f'第03步 {variant}: {summary}',flush=True)
+        print(f'Step 03 {variant}: {summary}',flush=True)
 
     return results
 

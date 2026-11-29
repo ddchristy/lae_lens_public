@@ -35,7 +35,7 @@ except ImportError as exc:
         exc, sys.executable))
 
 
-# 默认读取合并后的逐目标表；完整峰表另存，成像时每个TARGETID只取一个位置。
+# Use one imaging position per TARGETID from the merged target catalogue. The full peak catalogue is stored separately.
 DEFAULT_INPUT_CSV = Path(__file__).resolve().parents[2] / 'data/catalogues/desi_lesser_3591.csv'
 ADJACENT_MOSAICS_CSV = Path(__file__).resolve().parent / 'dr1_vis_mosaics.csv'
 

@@ -96,7 +96,7 @@ def run(mode=None,root=None):
                             SN=arm.get('sn'),COVERAGE=arm.get('coverage'),DETAIL_JSON=str(object_path)))
                 audit.append(rec)
                 if i%100==0 or i==len(rows):
-                    print(f'第04步 {variant}/{source} {i}/{len(rows)}；{dict(Counter(r["OII_STATUS"] for r in audit))}',flush=True)
+                    print(f'Step 04 {variant}/{source} {i}/{len(rows)}: {dict(Counter(r["OII_STATUS"] for r in audit))}',flush=True)
             fields=list(rows[0]) if rows else w.HIT_FIELDS+['REJECT_REST_HIST','REJECT_OBS_HIST','PASS_OBS_EVALUATED','PASS_HIST','HISTOGRAM_REASON']
             fields += OII_FIELDS
             w.write_tables(out/f'{source}_audit',audit,fields)

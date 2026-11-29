@@ -78,7 +78,7 @@ def pixel_edges(wave):
 
 
 def kernel_at(wave,centre):
-    """复制本地正式DESI伴随线的原生核约定，保持已有150 km/s计算定义。"""
+    """Use the same native-pixel kernel as the DESI companion-line calculation (sigma = 150 km/s)."""
     edge=pixel_edges(wave);sigma=centre*SIGMA_V_KMS/C_KMS
     support=KERNEL_LENGTH/2/KERNEL_SIGMA_PIXELS
     lo,hi=centre-support*sigma,centre+support*sigma
@@ -127,7 +127,7 @@ def filtered_arms(d):
 def interpolate_sn(predicted,arms):
     available={c:a for c,a in arms.items() if a['wave'][0]<predicted<a['wave'][-1]}
     if not available:return dict(STATUS='OUT_OF_RANGE',SN=None,CAMERA='',COVERAGE=None,REASON='NO_CAMERA_COVERAGE')
-    # 按采样预先选相机，不因另一相机S/N更高或mask更少而切换。
+    # Choose the camera with the finest sampling before checking S/N or masked pixels.
     camera=min(available,key=lambda c:available[c]['spacing']);a=available[camera];wave=a['wave']
     right=int(np.searchsorted(wave,predicted));left=right-1
     if np.isclose(wave[right],predicted,rtol=0,atol=1e-10):left=right

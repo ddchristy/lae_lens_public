@@ -140,14 +140,15 @@ def run(mode=None,root=None):
         for f in as_completed(futures):
             result=f.result();results.extend(result.values())
             entry=futures[f]
-            print(f'第02步 {len(results)//len(w.variants())}/{len(entries)} {entry["coadd_key"]}；'
+            print(f'Step 02 {len(results)//len(w.variants())}/{len(entries)} {entry["coadd_key"]}: '
                   +', '.join(f'{v}: {r["n_hits"]} hit ({r["status"]})' for v,r in result.items()),flush=True)
             w.write_json(out/'progress.json',dict(results=results,elapsed_seconds=time.monotonic()-started))
     if any(r['status']!='PASS' for r in results):
-        raise RuntimeError('第02步有未通过任务；没有将缺数据记为零命中，检查逐 coadd errors.json')
+        raise RuntimeError('Some Step 02 tasks failed. Check errors.json for each coadd. '
+                           'Missing data were not counted as zero hits.')
     summaries={v:aggregate(root,entries,v) for v in w.variants()}
 
-    print(f'第02步汇总：{summaries}',flush=True)
+    print(f'Step 02 summary: {summaries}',flush=True)
     return summaries
 
 
